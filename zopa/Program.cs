@@ -7,6 +7,7 @@ namespace CalculatorProgram
         static void Main(string[] args)
         {
             double num1, num2;
+            char operation;
 
             Console.WriteLine("Введите первое число:");
             while (!double.TryParse(Console.ReadLine(), out num1))
@@ -20,35 +21,73 @@ namespace CalculatorProgram
                 Console.WriteLine("Некорректный ввод. Пожалуйста, введите число:");
             }
 
-            double sum = num1 + num2;
-            Console.WriteLine($"Сумма: {num1} + {num2} = {sum}");
+            Console.WriteLine("Введите операцию (+, -, *, /):");
+            string opInput = Console.ReadLine();
 
-            double difference = num1 - num2;
-            Console.WriteLine($"Разность: {num1} - {num2} = {difference}");
-
-            double product = num1 * num2;
-            Console.WriteLine($"Произведение: {num1} * {num2} = {product}");
-
-            if (IsZero(num2))
+            if (string.IsNullOrWhiteSpace(opInput) || opInput.Length != 1 ||
+                !"+-*/".Contains(opInput))
             {
-                Console.WriteLine("Ошибка: деление на ноль невозможно.");
+                Console.WriteLine("Некорректная операция.");
+                return;
             }
-            else
+            operation = opInput[0];
+
+            double result;
+            switch (operation)
             {
-                double quotient = Divide(num1, num2);
-                Console.WriteLine($"Частное: {num1} / {num2} = {quotient}");
+                case '+':
+                    result = Add(num1, num2);
+                    Console.WriteLine($"Результат: {num1} + {num2} = {result}");
+                    break;
+                case '-':
+                    result = Subtract(num1, num2);
+                    Console.WriteLine($"Результат: {num1} - {num2} = {result}");
+                    break;
+                case '*':
+                    result = Multiply(num1, num2);
+                    Console.WriteLine($"Результат: {num1} * {num2} = {result}");
+                    break;
+                case '/':
+                    if (IsZero(num2))
+                    {
+                        Console.WriteLine("Ошибка: деление на ноль невозможно.");
+                    }
+                    else
+                    {
+                        result = Divide(num1, num2);
+                        Console.WriteLine($"Результат: {num1} / {num2} = {result}");
+                    }
+                    break;
+                default:
+                    Console.WriteLine("Некорректная операция.");
+                    break;
             }
+        }
+
+        static double Add(double a, double b)
+        {
+            return a + b;
+        }
+
+        static double Subtract(double a, double b)
+        {
+            return a - b;
+        }
+
+        static double Multiply(double a, double b)
+        {
+            return a * b;
+        }
+
+        static double Divide(double a, double b)
+        {
+            return a / b;
         }
 
         static bool IsZero(double number)
         {
             const double epsilon = 1e-10;
             return Math.Abs(number) < epsilon;
-        }
-
-        static double Divide(double a, double b)
-        {
-            return a / b;
         }
     }
 }
