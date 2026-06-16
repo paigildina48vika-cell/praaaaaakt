@@ -19,6 +19,7 @@ namespace CalculatorProgram
             {
                 Console.WriteLine("Некорректный ввод. Пожалуйста, введите число:");
             }
+
             double sum = num1 + num2;
             Console.WriteLine($"Сумма: {num1} + {num2} = {sum}");
 
@@ -27,6 +28,27 @@ namespace CalculatorProgram
 
             double product = num1 * num2;
             Console.WriteLine($"Произведение: {num1} * {num2} = {product}");
+
+            if (IsZero(num2))
+            {
+                Console.WriteLine("Ошибка: деление на ноль невозможно.");
+            }
+            else
+            {
+                double quotient = Divide(num1, num2);
+                Console.WriteLine($"Частное: {num1} / {num2} = {quotient}");
+            }
+        }
+
+        static bool IsZero(double number)
+        {
+            const double epsilon = 1e-10;
+            return Math.Abs(number) < epsilon;
+        }
+
+        static double Divide(double a, double b)
+        {
+            return a / b;
         }
     }
 }
