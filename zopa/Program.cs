@@ -1,2 +1,27 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+﻿using System;
+
+namespace CalculatorProgram
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            double num1, num2;
+
+            Console.WriteLine("Введите первое число:");
+            while (!double.TryParse(Console.ReadLine(), out num1))
+            {
+                Console.WriteLine("Некорректный ввод. Пожалуйста, введите число:");
+            }
+
+            Console.WriteLine("Введите второе число:");
+            while (!double.TryParse(Console.ReadLine(), out num2))
+            {
+                Console.WriteLine("Некорректный ввод. Пожалуйста, введите число:");
+            }
+
+            double sum = num1 + num2;
+            Console.WriteLine($"Сумма: {num1} + {num2} = {sum}");
+        }
+    }
+}
